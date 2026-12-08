@@ -36,6 +36,10 @@ TITLE_HTML = "<br>".join(e(x) for x in work["title_break"].split("|")) if work.g
 KICKER = work.get("kicker", "")
 KICKER_HTML = f'<div class="jp-kicker">{e(KICKER)}</div>' if KICKER else ""
 CATCH_HTML = f'<p class="jp-catch">{e(work["catch_copy"])}</p>' if work.get("catch_copy") else ""
+AUTHOR_IMG = (f'<span class="bird-anim" role="img" aria-label="{e(work["author_portrait_alt"])}"><span class="bird-move">'
+              f'<img src="images/work/author-portrait.webp" alt=""><img class="bird-blink" src="images/work/author-portrait-blink.webp" alt=""></span></span>'
+              if os.path.exists("images/work/author-portrait-blink.webp") else
+              f'<img src="images/work/author-portrait.webp" alt="{e(work["author_portrait_alt"])}">')
 TRAILER_BTN = (f'<button type="button" class="trailer-btn" data-trailer="{e(work["trailer"])}" data-poster="{e(work.get("trailer_poster", ""))}">'
                '<span class="trailer-ic" aria-hidden="true">▶</span>予告を見る</button>') if work.get("trailer") else ""
 TRAILER_INFO = (f'<figure class="trailer-inline"><video controls playsinline preload="none" poster="{e(work.get("trailer_poster", ""))}" src="{e(work["trailer"])}"></video>'
@@ -177,7 +181,7 @@ def index_page():
 <nav class="jp-tabs" aria-label="作品メニュー"><button class="jp-tab active" data-tab="episodes">話</button><button class="jp-tab" data-tab="comics">コミックス</button><button class="jp-tab" data-tab="info">作品情報</button></nav>
 <section id="episodes" class="jp-panel active"><div class="episode-sort-header"><span>全{len(episodes)}話</span><div class="sort-switch episode-sort"><button type="button" class="sort-btn active" data-order="asc">1話から</button><span>|</span><button type="button" class="sort-btn" data-order="desc">最新話から</button></div></div>{RANGE_BAR}<div class="episode-list">{rows}</div></section>
 <section id="comics" class="jp-panel"><div class="comics-header"><strong>コミックス</strong><div class="comics-sort"><span class="active">新しい順</span></div></div><div class="volume-list">{tiles}</div></section>
-<section id="info" class="jp-panel info-panel"><div class="work-intro"><div class="work-catch">{e(TITLE)}</div>{TRAILER_INFO}{summary_block()}<div class="author-profile"><img src="{img("images/work/author-portrait")}" alt="{e(work["author_portrait_alt"])}"><div><span>作者</span><strong>{e(work["author"])}</strong></div></div></div>{characters_html()}{related_html}</section>
+<section id="info" class="jp-panel info-panel"><div class="work-intro"><div class="work-catch">{e(TITLE)}</div>{summary_block()}<div class="author-profile">{AUTHOR_IMG}<div><span>作者</span><strong>{e(work["author"])}</strong></div></div></div>{characters_html()}{related_html}</section>
 </div><footer>{e(site["copyright"])}{footer_link}</footer>
 <script src="js/top.js?v={V_TOP}"></script></body></html>
 '''
