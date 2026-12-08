@@ -36,6 +36,10 @@ TITLE_HTML = "<br>".join(e(x) for x in work["title_break"].split("|")) if work.g
 KICKER = work.get("kicker", "")
 KICKER_HTML = f'<div class="jp-kicker">{e(KICKER)}</div>' if KICKER else ""
 CATCH_HTML = f'<p class="jp-catch">{e(work["catch_copy"])}</p>' if work.get("catch_copy") else ""
+TRAILER_BTN = (f'<button type="button" class="trailer-btn" data-trailer="{e(work["trailer"])}" data-poster="{e(work.get("trailer_poster", ""))}">'
+               '<span class="trailer-ic" aria-hidden="true">▶</span>予告を見る</button>') if work.get("trailer") else ""
+TRAILER_INFO = (f'<figure class="trailer-inline"><video controls playsinline preload="none" poster="{e(work.get("trailer_poster", ""))}" src="{e(work["trailer"])}"></video>'
+                '<figcaption>予告（16秒）・音声：VOICEVOX:冥鳴ひまり</figcaption></figure>') if work.get("trailer") else ""
 
 
 def ver(path):
@@ -168,12 +172,12 @@ def index_page():
     related_html = f'<div class="info-section"><h2>同じ作者の作品</h2>{cards}</div>' if related else ""
     footer_link = f' ｜ <a href="{e(site_link["url"])}" target="_blank" rel="noopener" style="text-decoration:underline">{e(site_link["title"])}</a>' if site_link else ""
     return head(TITLE, site["description"], BASE, "website") + f'''<body class="top-page"><div class="jp-shell">
-<section class="jp-hero">{hero_img}<div class="jp-hero-right"><div class="jp-hero-text">{KICKER_HTML}<div class="jp-logo">{TITLE_HTML}</div>{CATCH_HTML}</div></div></section>
+<section class="jp-hero">{hero_img}<div class="jp-hero-right"><div class="jp-hero-text">{KICKER_HTML}<div class="jp-logo">{TITLE_HTML}</div>{CATCH_HTML}{TRAILER_BTN}</div></div></section>
 <section class="jp-info"><h1 class="jp-title">{TITLE_HTML}</h1><div class="jp-author">{e(work["author"])}</div><div class="jp-tags"><span>オリジナル漫画</span><span>全{len(episodes)}話公開中</span></div><div class="jp-actions"><a class="jp-btn primary" href="episode{first["no"]}.html">第{first["no"]}話から読む</a><a class="jp-btn" href="episode{last["no"]}.html">最新話から読む</a></div></section>
 <nav class="jp-tabs" aria-label="作品メニュー"><button class="jp-tab active" data-tab="episodes">話</button><button class="jp-tab" data-tab="comics">コミックス</button><button class="jp-tab" data-tab="info">作品情報</button></nav>
 <section id="episodes" class="jp-panel active"><div class="episode-sort-header"><span>全{len(episodes)}話</span><div class="sort-switch episode-sort"><button type="button" class="sort-btn active" data-order="asc">1話から</button><span>|</span><button type="button" class="sort-btn" data-order="desc">最新話から</button></div></div>{RANGE_BAR}<div class="episode-list">{rows}</div></section>
 <section id="comics" class="jp-panel"><div class="comics-header"><strong>コミックス</strong><div class="comics-sort"><span class="active">新しい順</span></div></div><div class="volume-list">{tiles}</div></section>
-<section id="info" class="jp-panel info-panel"><div class="work-intro"><div class="work-catch">{e(TITLE)}</div>{summary_block()}<div class="author-profile"><img src="{img("images/work/author-portrait")}" alt="{e(work["author_portrait_alt"])}"><div><span>作者</span><strong>{e(work["author"])}</strong></div></div></div>{characters_html()}{related_html}</section>
+<section id="info" class="jp-panel info-panel"><div class="work-intro"><div class="work-catch">{e(TITLE)}</div>{TRAILER_INFO}{summary_block()}<div class="author-profile"><img src="{img("images/work/author-portrait")}" alt="{e(work["author_portrait_alt"])}"><div><span>作者</span><strong>{e(work["author"])}</strong></div></div></div>{characters_html()}{related_html}</section>
 </div><footer>{e(site["copyright"])}{footer_link}</footer>
 <script src="js/top.js?v={V_TOP}"></script></body></html>
 '''

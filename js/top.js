@@ -14,3 +14,14 @@ if(btn)btn.addEventListener('click',()=>{if(btn.classList.contains('on')){reset(
 if(lang==='ja'){au=new Audio(btn.dataset.audio);au.onended=reset;au.onerror=reset;const p=au.play();if(p&&p.catch)p.catch(reset)}
 else if(synth){const u=new SpeechSynthesisUtterance(en.querySelector('.work-summary').textContent);u.lang='en-US';const v=enVoice();if(v)u.voice=v;u.rate=.95;u.onend=reset;u.onerror=reset;synth.speak(u)}else reset()});
 box.querySelectorAll('.sum-lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.l;box.querySelectorAll('.sum-lang button').forEach(x=>x.setAttribute('aria-pressed',x===b));ja.hidden=lang!=='ja';if(en)en.hidden=lang!=='en';if(cr)cr.hidden=lang!=='ja';reset()}));})();
+/* 予告編：ボタンで画面の真ん中に再生（押したときだけ音が出る） */
+(()=>{const btn=document.querySelector('.trailer-btn');if(!btn)return;
+const box=document.createElement('div');box.className='trailer-modal';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','予告編');
+box.innerHTML='<div class="trailer-frame"><button type="button" class="trailer-close" aria-label="閉じる">×</button><video controls playsinline preload="none"></video></div>';
+document.body.appendChild(box);const v=box.querySelector('video');
+function close(){v.pause();box.hidden=true;document.body.classList.remove('trailer-lock');btn.focus()}
+btn.addEventListener('click',()=>{if(!v.src){v.src=btn.dataset.trailer;if(btn.dataset.poster)v.poster=btn.dataset.poster}box.hidden=false;document.body.classList.add('trailer-lock');v.currentTime=0;const p=v.play();if(p&&p.catch)p.catch(()=>{});box.querySelector('.trailer-close').focus()});
+box.addEventListener('click',ev=>{if(ev.target===box||ev.target.classList.contains('trailer-close'))close()});
+document.addEventListener('keydown',ev=>{if(!box.hidden&&ev.key==='Escape')close()});
+v.addEventListener('ended',()=>setTimeout(close,600));
+const inl=document.querySelector('.trailer-inline video');if(inl)inl.addEventListener('play',()=>{if(!box.hidden)close()});})();
