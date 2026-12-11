@@ -351,3 +351,4 @@ body.trailer-lock{overflow:hidden}
 @keyframes bird-blink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}
 @keyframes bird-tilt{0%,52%{transform:scale(1.16) rotate(0)}58%,72%{transform:scale(1.16) rotate(-9deg)}78%,100%{transform:scale(1.16) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.bird-move,.bird-blink{animation:none}}
+.tr-note{margin:0;padding:5px 14px;font-size:11px;line-height:1.4;color:#7a4b00;background:#fff3d1}

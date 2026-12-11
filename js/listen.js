@@ -19,9 +19,12 @@
     '<label class="tr-auto"><input type="checkbox"> <span>自動めくり</span></label>' +
     '<button type="button" class="tr-txt" aria-pressed="true">文字</button>' +
     '<button type="button" class="tr-close" aria-label="閉じる">×</button></div>' +
+    '<p class="tr-note" hidden>英語の声が出ないときは、マナーモード（消音）をオフにしてください</p>' +
     '<p class="tr-sub" aria-live="polite"></p><ol class="tr-lines"></ol><p class="tr-credit"></p>';
   document.body.appendChild(panel);
   const $ = s => panel.querySelector(s);
+  // iPhone・iPadは、マナーモードだと英語（端末の読み上げ）だけ声が出ないので、英語のときだけ案内を出す
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const autoBox = $('.tr-auto input'); autoBox.checked = auto;
 
   function linesFor() {
@@ -50,6 +53,7 @@
       li.append(tx); ol.appendChild(li);
     });
     $('.tr-play').disabled = !ls.some(l => !l.noread);
+    $('.tr-note').hidden = !(isIOS && lang === 'en');
     $('.tr-credit').textContent = lang === 'ja' ? '音声：' + data.voice_credit : 'Voice: your device';
   }
   function mark(i) { const sub = $('.tr-sub'); const ls = linesFor(); sub.textContent = i >= 0 && ls[i] ? (ls[i][lang] || ls[i].ja) : ''; panel.querySelectorAll('.tr-lines li').forEach(li => { const on = Number(li.dataset.i) === i; li.classList.toggle('reading', on); if (on) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }); }
